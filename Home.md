@@ -57,11 +57,11 @@ This endpoint will allow the user to fetch all items available for shopping in o
 
 **4. GET: 64.227.27.167:3000/api/v1/items/<id>**
 
-This endpoint will allow the user to fetch information about a particular item from the server using an id assigned to the item. If the item with the id is found all of the item information available for that product will be returned to the user, otherwise an appropriate error response will be returned saying that item with <id> does not exist. Since viewing items available for shopping is a public resource no authorization is required for it
+This endpoint will allow the user to fetch information about a particular item from the server using an id assigned to the item. If the item with the id is found all of the item information available for that product will be returned to the user, otherwise an appropriate error response will be returned saying that item with <id> does not exist. Since viewing items available for shopping is a public resource no authorization is required for it.
 
 **5. GET: 64.227.27.167:3000/api/v1/images/<img_name>**
 
-This endpoint will allow the user
+This endpoint will allow the user to fetch an image associated with any item available to be shopped. The image files are served as static files from the server, hence the endpoint will look for the image file with <image_name> on the server and will render it to the user. Since viewing items available for shopping is a public resource no authorization is required for it. 
 
 **6. PUT: 64.227.27.167:3000/api/v1/shop/items**
 
@@ -74,36 +74,39 @@ This endpoint will allow the user
         "quantity":1,
         "operation":"add"
     }
+This endpoint will allow the user to add/remove/modify cart items. User will generate a request with the item id, quantity needed to be added or remove and the operation (add or remove) to be done on the item as shown above. Upon receiving this request, the server will first check if id and quantity are integer values, if the item with id is available for shopping and if the operation is add or remove. If any of these conditions are violated, appropriate error responses will be sent to the user. Going further, based on whether the operation is add or remove the item will be added or removed from the user cart. If the user is requesting to add an item, server will check if the item already exists in the cart or not. If it does exist, the quantity will simply be added to the existing quantity, else the item will be added as a new item to the cart with specified quantity. If the operation is remove, then the server will check if an item with the specified id is present in the cart or not and if present is the quantity to be removed lesser than or equal to the quantity already present in the cart for that item. If these validations are violated appropriate error responses are sent to the user, else the quantity is subtracted from the quantity currently present for that item in the user cart. If the quantity to be removed is equal to the quantity present in the cart for that item, the the whole item is removed from the cart. 
 
 **7. GET: 64.227.27.167:3000/api/v1/shop/cart**
 
     Header:
     {Authorization:Basic Bearer <token>}
-
+This endpoint will fetch all the items present in the cart of the logged in user and return the list to him/her. Along with the list, a total of all item prices is also returned in the response. The total is calculated by referring the price of every item, the quantity of the item present in the cart and the discount available on the item price. If no items are found in the cart, then all the user will get in the response is a total of 0. 
 
 **8. GET: 64.227.27.167:3000/api/v1/shop/customerToken**
 
     Header:
     {Authorization:Basic Bearer <token>}
-
+This endpoint is will generate the customer token from the braintree server in order to help a customer make a payment using the app. This token will help the client generate a nonce for making a successful payment. When a request to this endpoint is made by the user, the server will generate a token from braintree by specifying the customer ID of the user registered on braintree and upon successful creation, this cleintToken will be returned back to the user in the response. While creating this token, we set a verifyCard option to true. By doing this, whenever a client tries to create a nonce using this token, braintree will first verify whether the card number used for making the payment is valid or not. If it is not valid, braintree will not return a nonce and display an error on the client, else a nonce will be generated and returned, which can then be used for completing the payment. This is the card validation mechanism our server has used for verifying cards. 
 
 **9. GET: 64.227.27.167:3000/api/v1/shop/user/profile**
 
     Header:
     {Authorization:Basic Bearer <token>}
+This endpoint will allow the user to fetch his/her profile information. The profile will be returned based on the token that is passed in the request. The token will be decoded and the id of the user present in the decoded payload of the token will be used to fetch the user from the database. This user information except for password will then be returned to the user in the response. 
 
 
 **10. DELETE: 64.227.27.167:3000/api/v1/shop/cart**
 
     Header:
     {Authorization:Basic Bearer <token>}
+This endpoint is used to delete all cart items present in the cart of the logged in user. If the cart is found to be empty, an appropriate error response will be returned to the user, else the whole cart will be emptied. 
 
 
 **11. GET: 64.227.27.167:3000/api/v1/shop/orders**
 
     Header:
     {Authorization:Basic Bearer <token>}
-
+This endpoint is used to fetch previous order histories of logged in users. When a user makes a request to this endpoint, the server will first check if the logged in user has any previous orders or not. If they don't, then an appropriate error will be returned to the user. If previous order history is found, information of the order like amount that was paid, address and phone number associated with the order, the date the order was placed and all the items that were shopped in the order along with the quantities are returned to user in the response. 
 
 **12. POST: 64.227.27.167:3000/api/v1/shop/checkout**
 
@@ -124,8 +127,67 @@ This endpoint will allow the user
         "zipCode":28262,
         "phoneNumber":"1111111111"
     }
+This endpoint is used to make the actual payment for any order. The information required for this endpoint is as you can see above in the body. In order to make the payment using braintree, the amount, nonce and deviceData are required. This data is generated by the client using the client token the server returned using the endpoint 8. Upon successfully creating a nonce and device data, this information is sent to the server via this endpoint to make the final payment. The server here, will first check if there are any items in the cart or not. If the cart is empty, the user will be informed that some cart items are required in order to make a payment. If cart items are found, the server will contact braintree and make the payment using the amount, nonce and deviceData. Upon successful payment, the cart items will be emptied and the transaction along with the address, phone number and shopped items is saved in our database in the previous orders of our logged in user. Before making any king of payment, the server will first make sure that all the necessary data is provided and is in the correct format. If some missing/invalid values are found in the request an appropriate error message will be returned back to user. 
 
+### `Authentication Methods`
 
---------------------------------------------------------------------------------------------------------------------------------------------
+For authentication on all endpoints except login, signup and endpoints related to fetching item information (endpoitn3,4,5), we have used jsonwebtoken (JWT). This bearer token will be generated and returned to the user on login or signup. This token then has to be used to process other requests in the application (bearer Authorization header). Any created token will have a time to live of 60 minutes after which it will become invalid and cannot be used further for processing any requests. Upon expiry, user will have to login again and generate a new token for further use. Our API does not refresh tokens automatically on expiry. 
 
+    Authorization Header Value format: Bearer <token>
 
+While logging into the API, basic Authorization header needs to be provided. This header value will be a string of format email_id:password which is base 64 encoded.
+
+    Authorization Header Value format: Basic <base64encoded_email:password>
+
+Signup and fetching items information does not require any Authorization header.
+
+### `Database Schema`
+
+We have used MongoDB database for our application. The database resides on an Atlas cloud cluster. 
+
+**1. The database has a users collection which will store the following fields when a user is created.**
+
+- _id : This is the unique id generated by mongoDB automatically for the record entry. 
+- firstName : First name of user
+- lastName : Last Name of user 
+- gender : User gender
+- email : Email ID of user. This is a unique field, hence no two records can have the same email id (since it is used for user login)
+- password : Hashed and salted value of user password.
+- customerId : id generated and returned by branitree when the user is created on the braintree server.
+
+**1. The database also has a  usersItems collection which will store the following fields**
+
+- _id : This is the unique id generated by mongoDB automatically for the record entry. 
+- userId : ID of the user present in the users collection (to help us link users to cart items and previous order histories)
+- cartItems : list of items present in the cart of the user. 
+- previousOrders : list of all previous orders of the user.
+
+Each cartItem will have the following fields:
+- id : id of the item put in the cart
+- quantity : quantity of the item in the cart
+
+Each previousOrder will have the following fields:
+- amount : amount paid of the order
+- date : date when the order was placed
+- address : street address associated with the order
+- city : city associated with the order
+- state : state associated with the order
+- zipCode : zip code associated with the order
+- phoneNumber : phone number associated with the order
+- items : list of items present in every order 
+
+Every item in the items list of the previousOrder has the following fields:
+- id : id of the item in the order
+- quantity : quantity of the item in the order
+
+### `Server Data`
+
+All information about the items available to be shopped in our application is present on the server. A json file holding the list of all items along with their information is stored on the server. This json file is itself used to return items information the user. Each item in the json file stores the following information:
+
+- id : unique id of the item
+- price : price of the item
+- discount : discount available on the item
+- name : name of the item
+- photo : name of the image associated with the item. 
+
+The images associated with each item are also stored and retrieved from the server (these are served as static server files). 
