@@ -64,8 +64,8 @@ It will be the list with purchase date, billing amount, and billing address. On 
 <img src="https://raw.githubusercontent.com/rojatkaraditi/ShoppingApp/master/Images/sign_in.png" alt="product list image over here" width="300" height="600">
 
 > There is two cases through which user will land on this Activity.
-case 1. User was logged out and want to login. (can be done from menu in Product list Acitvity).
-<img src="https://raw.githubusercontent.com/rojatkaraditi/ShoppingApp/master/Images/without_logged_in_menu.png" alt="product list image over here" width="00" height="100">
+case 1. User was logged out and want to login. (can be done from the menu in Product list Activity).
+<img src="https://raw.githubusercontent.com/rojatkaraditi/ShoppingApp/master/Images/without_logged_in_menu.png" alt="product list image over here" width="100" height="100">
 case2. User token is expired and user needs to sign in again.
 
 # Sign up Activity
