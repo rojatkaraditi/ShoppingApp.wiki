@@ -50,7 +50,7 @@ The user cannot decrease the count/quantity of product below 1.
 
 # previous orders Page
 
-<img src="https://raw.githubusercontent.com/rojatkaraditi/ShoppingApp/master/Images/previous_orde.png" alt="product list image over here" width="300" height="600">
+<img src="https://raw.githubusercontent.com/rojatkaraditi/ShoppingApp/master/Images/previous_order.png" alt="product list image over here" width="300" height="600">
 
 > As the user comes on this page in the backend application checks if the user is already logged in or not.
 > If not then the application will show the sign-in page.
