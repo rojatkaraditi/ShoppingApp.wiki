@@ -196,8 +196,8 @@ Every item in the items list of the previousOrder has the following fields:
 
 Each previous order will also save the transaction data received from braintree as follows:
 
-<img src="https://github.com/rojatkaraditi/ShoppingApp/blob/master/Images/cart.png" width="1000" height="500"><br>
-[Database schema](https://github.com/rojatkaraditi/ShoppingApp/blob/master/Images/cart.png)
+<img src="https://github.com/rojatkaraditi/ShoppingApp/blob/master/Images/CardInfo.png" width="1000" height="500"><br>
+[Database schema](https://github.com/rojatkaraditi/ShoppingApp/blob/master/Images/CardInfo.png)
 
 - id : id assigned to the transaction by braintree
 - status : status of the payment
