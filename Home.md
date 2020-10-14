@@ -194,6 +194,36 @@ Every item in the items list of the previousOrder has the following fields:
 - id : id of the item in the order
 - quantity : quantity of the item in the order
 
+Each previous order will also save the transaction data received from braintree as follows:
+
+<img src="https://github.com/rojatkaraditi/ShoppingApp/blob/master/Images/cart.png" width="1000" height="500"><br>
+[Database schema](https://github.com/rojatkaraditi/ShoppingApp/blob/master/Images/cart.png)
+
+- id : id assigned to the transaction by braintree
+- status : status of the payment
+- type : type of payment
+- currencyIsoCode : payment currency ISO code
+- amount : amount of payment
+- merchantAccountId : merchant account id to whom payment was made
+- createdAt : payment created time
+- updatedAt : payment updated time
+
+
+Inside the transaction, the customer information returned by braintree is also saved. It has the following information: 
+
+- id : customer id who made the payment (braintree customer id)
+- firstName : customer first name
+- lastName : customer last name
+- email : customer email id
+
+Inside the transaction, the credit card details used for payment which are returned by braintree is also saved. It has the following information: 
+
+maskedNumber : a masked version of credit card number used
+expirationDate : expiration date of credit card
+cardType : type of card
+customerLocation : location of customer
+cardholderName : name of the card holder 
+
 ### `Server Data`
 
 All information about the items available to be shopped in our application is present on the server. A json file holding the list of all items along with their information is stored on the server. This json file is itself used to return items information the user. Each item in the json file stores the following information:
