@@ -1,10 +1,7 @@
 This is a shopping cart resembling a project.
 # Product list Activity
 
-<img src="" alt="product list image over here" width="300" height="600">
-//////////
-have a 
-/////////
+<img src="https://raw.githubusercontent.com/rojatkaraditi/ShoppingApp/master/Images/Product_list.png" alt="product list image over here" width="300" height="600">
 
 > At the starting of the application users will land on this page
 > This page shows a list of available products. 
@@ -21,9 +18,7 @@ have a
 
 # Product detail Activity
 
-//////////
-have a Product detail Activity image over here
-/////////
+<img src="https://raw.githubusercontent.com/rojatkaraditi/ShoppingApp/master/Images/product_detail.png" alt="product list image over here" width="300" height="600">
 
 > on clicking on any product in product list Activity, a detail page will open where if the user wants to add that product to the cart he can add.
 > user can specify the count/quantity of product to be added to the cart
@@ -35,9 +30,7 @@ have a Product detail Activity image over here
 
 # Shopping cart Activity
 
-//////////
-have a Shopping cart Page image over here
-/////////
+<img src="https://raw.githubusercontent.com/rojatkaraditi/ShoppingApp/master/Images/cart.png" alt="product list image over here" width="300" height="600">
 
 > This activity will show the user with all the items which were added to the cart.
 > From here users can increase or decrease the count/quantity of specific products.
@@ -47,9 +40,7 @@ The user cannot decrease the count/quantity of product below 1.
 
 # Billing Activity
 
-//////////
-have a billing Activity image over here
-/////////
+<img src="https://raw.githubusercontent.com/rojatkaraditi/ShoppingApp/master/Images/billing.png" alt="product list image over here" width="300" height="600">
 
 > The user can only come to this activity Is by clicking Proceed to pay in Shopping Cart Activity.
 > In this activity the user will fill out the billing information and pay the bill by clicking on the "confirm to pay" button.
@@ -59,9 +50,7 @@ have a billing Activity image over here
 
 # previous orders Page
 
-//////////
-have a previous orders Page image over here
-/////////
+<img src="https://raw.githubusercontent.com/rojatkaraditi/ShoppingApp/master/Images/previous_orde.png" alt="product list image over here" width="300" height="600">
 
 > As the user comes on this page in the backend application checks if the user is already logged in or not.
 > If not then the application will show the sign-in page.
