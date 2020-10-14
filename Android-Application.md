@@ -56,3 +56,5 @@ The user cannot decrease the count/quantity of product below 1.
 > If not then the application will show the sign-in page.
 > If yes then the application will fetch the user's previous order history.
 It will be the list with purchase date, billing amount, and billing address. On clicking on any order will expand a list just underneath it with a list of products, its count/quantity bought, and the price of that product. Again clicking will suppress the product list.
+
+<img src="https://raw.githubusercontent.com/rojatkaraditi/ShoppingApp/master/Images/payment_activity.png" alt="product list image over here" width="300" height="600">
