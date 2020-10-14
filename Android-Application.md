@@ -58,3 +58,20 @@ The user cannot decrease the count/quantity of product below 1.
 It will be the list with purchase date, billing amount, and billing address. On clicking on any order will expand a list just underneath it with a list of products, its count/quantity bought, and the price of that product. Again clicking will suppress the product list.
 
 <img src="https://raw.githubusercontent.com/rojatkaraditi/ShoppingApp/master/Images/payment_activity.png" alt="product list image over here" width="300" height="600">
+
+# Sign in Activity
+
+<img src="https://raw.githubusercontent.com/rojatkaraditi/ShoppingApp/master/Images/sign_in.png" alt="product list image over here" width="300" height="600">
+
+> There is two cases through which user will land on this Activity.
+case 1. User was logged out and want to login. (can be done from menu in Product list Acitvity).
+<img src="https://raw.githubusercontent.com/rojatkaraditi/ShoppingApp/master/Images/without_logged_in_menu.png" alt="product list image over here" width="00" height="100">
+case2. User token is expired and user needs to sign in again.
+
+# Sign up Activity
+
+<img src="https://raw.githubusercontent.com/rojatkaraditi/ShoppingApp/master/Images/sign_up.png" alt="product list image over here" width="300" height="600">
+
+> If user does not have any account in this application, he/she can create one using sign-up activity.
+> Any user will not able to purchase any product or goto cart/ add to cart, and will not able to see previous orders.
+
