@@ -228,7 +228,7 @@ Inside the transaction, the credit card details used for payment which are retur
 
 All information about the items available to be shopped in our application is present on the server. A json file holding the list of all items along with their information is stored on the server. This json file is itself used to return items information the user. Each item in the json file stores the following information:
 
-<img src="https://github.com/rojatkaraditi/ShoppingApp/blob/master/Images/Items.png" width="1000" height="500"><br>
+<img src="https://github.com/rojatkaraditi/ShoppingApp/blob/master/Images/Items.png" width="700" height="500"><br>
 [Database schema](https://github.com/rojatkaraditi/ShoppingApp/blob/master/Images/Items.png)
 
 - id : unique id of the item
