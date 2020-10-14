@@ -168,17 +168,19 @@ We have used MongoDB database for our application. The database resides on an At
 - cartItems : list of items present in the cart of the user. 
 - previousOrders : list of all previous orders of the user.
 
-<img src="https://github.com/rojatkaraditi/ShoppingApp/blob/master/Images/UserCart.png" width="1000" height="500"><br>
+Each cartItem will have the following fields:
+
+<img src="https://github.com/rojatkaraditi/ShoppingApp/blob/master/Images/UserCart.png" width="1000" height="200"><br>
 [Database schema](https://github.com/rojatkaraditi/ShoppingApp/blob/master/Images/UserCart.png)
 
-Each cartItem will have the following fields:
 - id : id of the item put in the cart
 - quantity : quantity of the item in the cart
 
-<img src="https://github.com/rojatkaraditi/ShoppingApp/blob/master/Images/UserPreviousOrders.png" width="1000" height="500"><br>
+Each previousOrder will have the following fields:
+
+<img src="https://github.com/rojatkaraditi/ShoppingApp/blob/master/Images/UserPreviousOrders.png" width="1000" height="200"><br>
 [Database schema](https://github.com/rojatkaraditi/ShoppingApp/blob/master/Images/UserPreviousOrders.png)
 
-Each previousOrder will have the following fields:
 - amount : amount paid of the order
 - date : date when the order was placed
 - address : street address associated with the order
