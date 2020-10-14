@@ -14,16 +14,19 @@ As shown in the above screenshot, all the details of the products are displayed 
 
 ### `Implementation`
 
-## From this page, users have five options
-1. Go to the cart
-2. Go to previous orders
-3. Go to the product detail page
-4. Login and
-5. Logout
+# From this page, users have five options
+> Go to the cart
+> Go to previous orders
+> Go to the product detail page
+> Login and
+> Logout
 
 ### `Data Design`
 
-> As mentioned above since the product and the details of the product are public it comes as the initial page. But to add to the cart or visit the previous orders page, the user has to login using his/her credentials. And if the user is not logged in then the Go to Cart, Previous Order and Logout buttons are disabled. First, when the app is opened, the system verifies if a token is present or not, if the token is present then the app will enable or disable the buttons accordingly.
+> * As mentioned above since the product and the details of the product are public it comes as the initial page. 
+> * But to add to the cart or visit the previous orders page, the user has to login using his/her credentials. 
+> * And if the user is not logged in then the Go to Cart, Previous Order and Logout buttons are disabled. 
+> * First, when the app is opened, the system verifies if a token is present or not, if the token is present then the app will enable or disable the buttons accordingly.
 
 2. ## **Product detail Activity**
 
@@ -114,13 +117,24 @@ It will be the list with purchase date, billing amount, and billing address. On 
 
 ## **Sign in Activity**
 
+### `Design`
 
 <img src="https://raw.githubusercontent.com/rojatkaraditi/ShoppingApp/master/Images/sign_in.png" alt="product list image over here" width="300" height="600">
 
-> There is two cases through which user will land on this Activity.
-case 1. User was logged out and want to login. (can be done from the menu in Product list Activity).
+### `Implementation`
+
+The user can sign in using his/her credentials or sign up using the sign up button.
+
+> There are two cases through which users will land on this Activity.
+case 1. The user was logged out and want to login. (can be done from the menu in Product list Activity).
+
 <img src="https://raw.githubusercontent.com/rojatkaraditi/ShoppingApp/master/Images/without_logged_in_menu.png" alt="product list image over here" width="100" height="100"><br>
-case2. User token is expired and user needs to sign in again.
+
+case 2. The user token is expired and the user needs to sign in again.
+
+### `Data Design`
+
+Once the user is logged in the user gets his customer id and the token from the server.
 
 # Sign up Activity
 
