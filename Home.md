@@ -218,11 +218,11 @@ Inside the transaction, the customer information returned by braintree is also s
 
 Inside the transaction, the credit card details used for payment which are returned by braintree is also saved. It has the following information: 
 
-maskedNumber : a masked version of credit card number used
-expirationDate : expiration date of credit card
-cardType : type of card
-customerLocation : location of customer
-cardholderName : name of the card holder 
+- maskedNumber : a masked version of credit card number used
+- expirationDate : expiration date of credit card
+- cardType : type of card
+- customerLocation : location of customer
+- cardholderName : name of the card holder 
 
 ### `Server Data`
 
