@@ -8,7 +8,7 @@ This is the Admin Portal Website. Only admins can login to this website. And the
 
 ### `Design`
 
-<img src="https://github.com/rojatkaraditi/PosterExamination/blob/master/Images/Login.png" alt="pLogin Page" width="600" height="600">
+<img src="https://github.com/rojatkaraditi/PosterExamination/blob/master/Images/Login.png" alt="pLogin Page" width="800" height="600">
 
 As shown in the above screenshot, this is the login page for the admin portal.
 
