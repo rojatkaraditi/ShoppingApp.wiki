@@ -77,6 +77,7 @@ As shown in the above screenshot, the Create/View page has a table to display th
 > * No two teams can have the same name
 > * A team should consist of at least one student to max 4 students.
 > * Errors thrown by the server are handled
+> * Every row has a Get QR Code option. Clicking on the get Qr code displays the QR code for the particular team as shown in the screenshot above.
 
 4. ## **Create/View Examiners**
 
@@ -100,3 +101,4 @@ As shown in the above screenshot, the Create/View page has a table to display th
 > * No two examiner can have the same email id.
 > * Errors thrown by the server are handled.
 > * The admin is required to add the examiner first name, last name, email and password to create an examiner.
+> * Every row has a Get QR Code option. Clicking on the get Qr code displays the QR code for the particular examiner as shown in the screenshot above.
